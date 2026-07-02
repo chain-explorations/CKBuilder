@@ -14,10 +14,11 @@ The published documentation lives at [ckb.danielasaboro.com](https://ckb.daniela
 - `week5/production/` contains exercises on RGB++ bindings, token DEX order cells, Spore marketplace flows, and mainnet deployment operations.
 - `week6/protocol-design/` contains the capstone exercise: a cell-native milestone escrow / launchpad protocol with capacity planning, refunds, indexing, monitoring, and audit readiness.
 - `week7/app-integration/` contains app-layer exercises around that protocol: transaction building, wallet signing previews, indexer query paths, and frontend read models.
+- `week8/fiber-infrastructure/` contains the final learning-phase bridge into the Fiber Network infrastructure hackathon: a personal project brief, node health model, routing diagnostics, and build-readiness checklist for a Fiber dashboard/monitoring project.
 
 ## Current learning path
 
-Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. Week 2 turns that model into something you can build with: lock scripts versus type scripts, the three-field script struct, hash-type as an upgrade choice, the hash lock as a concrete lock-script walk-through, debugging through exit codes, and a counter as an on-chain state machine. Week 3 moves into assets and composability, Week 4 into trust and infrastructure choices, Week 5 into production patterns, Week 6 into full protocol design, and Week 7 into app integration: the transaction builder, wallet preview, indexer, and frontend read model around a milestone escrow / launchpad cell graph.
+Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. Week 2 turns that model into something you can build with: lock scripts versus type scripts, the three-field script struct, hash-type as an upgrade choice, the hash lock as a concrete lock-script walk-through, debugging through exit codes, and a counter as an on-chain state machine. Week 3 moves into assets and composability, Week 4 into trust and infrastructure choices, Week 5 into production patterns, Week 6 into full protocol design, Week 7 into app integration, and Week 8 into the Fiber Network infrastructure hackathon direction: dashboarding, monitoring, routing diagnostics, and operator readiness.
 
 The broader goal is not just to learn CKB terminology. It is to document the exploration clearly enough that I can use it to evaluate what I should build on CKB as the research progresses.
 
@@ -157,6 +158,24 @@ The exercise entry points are:
 - `28-frontend-read-model.ts`
 
 Week 7 turns the Week 6 protocol into an app pipeline: index live cells, assemble valid replacements, preview the exact move, sign with the right wallet boundary, and verify before broadcast.
+
+## Running the Week 8 exercises
+
+The Week 8 Fiber infrastructure package uses the same typed Node workflow and runs cleanly with no funded credentials, live Fiber node, or broadcast path.
+
+```bash
+cd week8/fiber-infrastructure
+npm test
+```
+
+The exercise entry points are:
+
+- `29-learning-to-hackathon-brief.ts`
+- `30-fiber-node-health-model.ts`
+- `31-channel-routing-diagnostics.ts`
+- `32-build-submission-readiness.ts`
+
+Week 8 wraps the seven-week learning phase by turning theory into a hackathon-ready infrastructure direction: FiberOps Dashboard, a Fiber node dashboard and monitoring project focused on node health, channel state, routing confidence, payment failure diagnostics, alerts, and an honest mocked/live data boundary.
 
 ## Documentation workflow
 

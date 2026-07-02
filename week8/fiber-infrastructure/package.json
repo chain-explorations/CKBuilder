@@ -1,0 +1,19 @@
+{
+  "name": "fiber-infrastructure",
+  "version": "1.0.0",
+  "description": "Week 8 CKB Fiber infrastructure readiness exercises: hackathon brief, node health, routing diagnostics, and build scope",
+  "main": "index.js",
+  "scripts": {
+    "start": "npm run all",
+    "all": "npm run exercise:29 && npm run exercise:30 && npm run exercise:31 && npm run exercise:32",
+    "exercise:29": "node --experimental-strip-types 29-learning-to-hackathon-brief.ts",
+    "exercise:30": "node --experimental-strip-types 30-fiber-node-health-model.ts",
+    "exercise:31": "node --experimental-strip-types 31-channel-routing-diagnostics.ts",
+    "exercise:32": "node --experimental-strip-types 32-build-submission-readiness.ts",
+    "test": "npm run all"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}

@@ -64,6 +64,12 @@
             "pages": [
               "week-7/the-app-is-the-transaction-pipeline"
             ]
+          },
+          {
+            "group": "Week 8",
+            "pages": [
+              "week-8/from-learning-to-fiber-infrastructure"
+            ]
           }
         ]
       }

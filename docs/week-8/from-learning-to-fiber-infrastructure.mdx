@@ -1,0 +1,113 @@
+---
+title: "From Learning to Fiber Infrastructure"
+description: "Week 8 is my personal bridge from seven weeks of CKB learning into the Fiber Network infrastructure hackathon: dashboarding, monitoring, routing diagnostics, and operator readiness."
+icon: "radio-tower"
+---
+
+# From Learning to Fiber Infrastructure
+
+For the past seven weeks I have been learning CKB in public.
+
+I started with the mental model shift: accounts to cells, mutation to replacement, scripts as validators instead of contracts as containers. Then the weeks kept adding pressure. Week 2 made scripts concrete. Week 3 made assets feel like first-class objects. Week 4 forced me to think about infrastructure and trust instead of treating RPC access as invisible plumbing. Week 5 moved the same primitives into production patterns. Week 6 turned the pieces into a protocol design. Week 7 turned that protocol into an app pipeline.
+
+Week 8 is different.
+
+This is the point where I stop treating the material as only theory and start using it to decide what I should build. The next phase of the program is not another reading cycle. It is the build phase, and the hackathon I am preparing for is the Fiber Network infrastructure hackathon: Gone in 60ms.
+
+The hackathon matters because it has a very specific shape. It is not asking for consumer products built on top of Fiber yet. It is asking for reusable infrastructure that makes Fiber easier to use, integrate, operate, or productise.
+
+That changes my direction. I am not trying to build a wallet, checkout app, or polished payment product for Week 8. I am taking what I have learned about CKB, infrastructure, state, and observability, and pointing it at a Fiber dashboard and monitoring project.
+
+The thesis for the week is:
+
+`If CKB taught me to make state explicit, Fiber infrastructure asks me to make network health explicit.`
+
+## Why dashboard and monitoring is the right bridge
+
+The most useful lesson from the first seven weeks is not a single API call or library. It is the habit of asking: what is the real object, what state does it carry, who can act on it, and how do I know the current view is trustworthy?
+
+That habit fits infrastructure work.
+
+A Fiber node is not useful to an operator just because it is running. A payment-channel network has more state than "online" or "offline". There are peers, channels, balances, pending updates, route attempts, asset types, payment failures, stale views, and recovery actions.
+
+If those states stay hidden, developers and operators are guessing. If they are visible, labeled, and tied to actions, the network becomes easier to operate.
+
+That is why I am treating dashboarding and monitoring as infrastructure, not polish. A useful Fiber dashboard should answer questions like:
+
+- is this node ready, limited, or offline?
+- which peers and channels are healthy?
+- where is capacity available, and in which direction?
+- did a payment fail because of liquidity, peer status, asset mismatch, stale channel state, or timeout?
+- which alerts need action now, and which are only warnings?
+- is this view live from a Fiber node, cached, or mocked for demo purposes?
+
+Those are infrastructure questions. They sit below the consumer app layer.
+
+## The learning that carries forward
+
+Week 1 taught me that the state object matters. For FiberOps, that means the dashboard should expose real operational objects: node, peer, channel, route, payment attempt, alert.
+
+Week 2 taught me to separate who can act from what transition is valid. For FiberOps, that becomes a separation between operator action, channel state, and payment failure cause.
+
+Week 3 taught me that asset identity matters. Fiber supports multiple asset types, so a monitoring tool cannot collapse everything into one generic balance. Capacity has to be shown by asset.
+
+Week 4 taught me that trust is an infrastructure choice. That is directly relevant here. A dashboard has to label whether a value came from a live Fiber node, a cached read, or a sample fixture. Otherwise the UI can look more certain than it actually is.
+
+Week 5 taught me that production turns primitives into operations. A node going offline, a route becoming weak, a channel becoming imbalanced, or a payment failure spike are not abstract events. They are operational risks.
+
+Week 6 taught me to draw the graph before building the app. For FiberOps, the graph is not a cell graph in the same way as the launchpad capstone. It is an infrastructure graph: node to peers, peers to channels, channels to assets, routes to attempts, attempts to failures.
+
+Week 7 taught me that the app has to explain the pipeline users interact with. For an operator dashboard, that means every red, yellow, or green state needs a reason and an action. "Failed" is not enough. "Failed because outbound capacity on this channel is too low" is useful.
+
+## The project direction
+
+The working project is **FiberOps Dashboard**.
+
+The goal is to make Fiber node health, channel state, routing confidence, and payment failures visible enough for operators and infrastructure developers to act on them.
+
+The MVP should stay focused:
+
+- node health overview
+- peer and channel status
+- directional capacity indicators
+- payment failure diagnostics
+- severity-based alerts
+- clear mocked/live data boundary
+
+The cuts are just as important:
+
+- no consumer wallet product
+- no merchant checkout app
+- no custodial liquidity service
+- no production alert delivery integrations until the core model works
+
+Those cuts keep the project inside the hackathon's infrastructure focus.
+
+## What to build locally this week
+
+Run the Week 8 exercises from the Fiber infrastructure package:
+
+```bash
+cd week8/fiber-infrastructure
+npm test
+```
+
+The scripts are dry-run by default. They need no funded wallet, no private key, no live Fiber node, and no broadcast path. They are planning exercises that turn the learning phase into a project brief.
+
+Read the scripts in order:
+
+- `29-learning-to-hackathon-brief.ts`
+- `30-fiber-node-health-model.ts`
+- `31-channel-routing-diagnostics.ts`
+- `32-build-submission-readiness.ts`
+
+Together, they produce the first real bridge from my CKB learning phase into the build phase:
+
+- a hackathon-aligned project boundary
+- a node health model
+- a routing and payment-failure diagnosis model
+- an MVP, stretch, cut, mocked/live, demo, and risk checklist
+
+That is the point of Week 8. I am not done learning CKB. But I have learned enough to stop only collecting concepts and start using them as design pressure.
+
+The next four weeks should now have a clearer target: build FiberOps as infrastructure that makes Fiber easier to observe, debug, and operate.
