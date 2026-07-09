@@ -15,10 +15,11 @@ The published documentation lives at [ckb.danielasaboro.com](https://ckb.daniela
 - `week6/protocol-design/` contains the capstone exercise: a cell-native milestone escrow / launchpad protocol with capacity planning, refunds, indexing, monitoring, and audit readiness.
 - `week7/app-integration/` contains app-layer exercises around that protocol: transaction building, wallet signing previews, indexer query paths, and frontend read models.
 - `week8/fiber-infrastructure/` contains the final learning-phase bridge into the Fiber Network infrastructure hackathon: a personal project brief, node health model, routing diagnostics, and build-readiness checklist for a Fiber dashboard/monitoring project.
+- `week9/fiberops-source-truth/` contains the first hackathon-build exercises for source-backed FiberOps: source states, read-only collector boundaries, evidence-derived diagnostics, and demo truth checks.
 
 ## Current learning path
 
-Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. Week 2 turns that model into something you can build with: lock scripts versus type scripts, the three-field script struct, hash-type as an upgrade choice, the hash lock as a concrete lock-script walk-through, debugging through exit codes, and a counter as an on-chain state machine. Week 3 moves into assets and composability, Week 4 into trust and infrastructure choices, Week 5 into production patterns, Week 6 into full protocol design, Week 7 into app integration, and Week 8 into the Fiber Network infrastructure hackathon direction: dashboarding, monitoring, routing diagnostics, and operator readiness.
+Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. Week 2 turns that model into something you can build with: lock scripts versus type scripts, the three-field script struct, hash-type as an upgrade choice, the hash lock as a concrete lock-script walk-through, debugging through exit codes, and a counter as an on-chain state machine. Week 3 moves into assets and composability, Week 4 into trust and infrastructure choices, Week 5 into production patterns, Week 6 into full protocol design, Week 7 into app integration, Week 8 into the Fiber Network infrastructure hackathon direction, and Week 9 into source-backed FiberOps build truth: real sources, read-only boundaries, diagnostics from evidence, and visible source gaps.
 
 The broader goal is not just to learn CKB terminology. It is to document the exploration clearly enough that I can use it to evaluate what I should build on CKB as the research progresses.
 
@@ -175,7 +176,25 @@ The exercise entry points are:
 - `31-channel-routing-diagnostics.ts`
 - `32-build-submission-readiness.ts`
 
-Week 8 wraps the seven-week learning phase by turning theory into a hackathon-ready infrastructure direction: FiberOps Dashboard, a Fiber node dashboard and monitoring project focused on node health, channel state, routing confidence, payment failure diagnostics, alerts, and an honest mocked/live data boundary.
+Week 8 wraps the seven-week learning phase by turning theory into a hackathon-ready infrastructure direction: FiberOps Dashboard, a Fiber node dashboard and monitoring project focused on node health, channel state, routing confidence, payment failure diagnostics, alerts, and an honest data-source boundary.
+
+## Running the Week 9 exercises
+
+The Week 9 FiberOps source-truth package uses the same typed Node workflow and runs cleanly with no funded credentials, live Fiber node, or broadcast path.
+
+```bash
+cd week9/fiberops-source-truth
+npm test
+```
+
+The exercise entry points are:
+
+- `33-source-backed-observation-model.ts`
+- `34-fiberops-collector-boundary.ts`
+- `35-diagnostics-from-evidence.ts`
+- `36-hackathon-demo-truth-check.ts`
+
+Week 9 starts the hackathon build phase by aligning FiberOps with the current real-source product direction: Fiber RPC, CKB RPC, public routing data, local persistence, source coverage, read-only diagnostics, and explicit gaps for metrics, WebSocket events, logs, safe RPC posture, and optional CCH evidence.
 
 ## Documentation workflow
 

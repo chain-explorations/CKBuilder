@@ -70,6 +70,12 @@
             "pages": [
               "week-8/from-learning-to-fiber-infrastructure"
             ]
+          },
+          {
+            "group": "Week 9",
+            "pages": [
+              "week-9/source-backed-fiberops"
+            ]
           }
         ]
       }

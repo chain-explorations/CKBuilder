@@ -1,0 +1,19 @@
+{
+  "name": "fiberops-source-truth",
+  "version": "1.0.0",
+  "description": "Week 9 FiberOps source-backed observation exercises: source states, collector boundaries, diagnostics, and hackathon truth checks",
+  "main": "index.js",
+  "scripts": {
+    "start": "npm run all",
+    "all": "npm run exercise:33 && npm run exercise:34 && npm run exercise:35 && npm run exercise:36",
+    "exercise:33": "node --experimental-strip-types 33-source-backed-observation-model.ts",
+    "exercise:34": "node --experimental-strip-types 34-fiberops-collector-boundary.ts",
+    "exercise:35": "node --experimental-strip-types 35-diagnostics-from-evidence.ts",
+    "exercise:36": "node --experimental-strip-types 36-hackathon-demo-truth-check.ts",
+    "test": "npm run all"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
