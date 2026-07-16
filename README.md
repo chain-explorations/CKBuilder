@@ -16,10 +16,11 @@ The published documentation lives at [ckb.danielasaboro.com](https://ckb.daniela
 - `week7/app-integration/` contains app-layer exercises around that protocol: transaction building, wallet signing previews, indexer query paths, and frontend read models.
 - `week8/fiber-infrastructure/` contains the final learning-phase bridge into the Fiber Network infrastructure hackathon: a personal project brief, node health model, routing diagnostics, and build-readiness checklist for a Fiber dashboard/monitoring project.
 - `week9/fiberops-source-truth/` contains the first hackathon-build exercises for source-backed FiberOps: source states, read-only collector boundaries, evidence-derived diagnostics, and demo truth checks.
+- `week10/reef-build-contracts/` contains the Reef build-week exercises for Fiber objects, payment route diagnostics, CKB funding evidence, optional CCH coverage, and observation storage budgets.
 
 ## Current learning path
 
-Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. Week 2 turns that model into something you can build with: lock scripts versus type scripts, the three-field script struct, hash-type as an upgrade choice, the hash lock as a concrete lock-script walk-through, debugging through exit codes, and a counter as an on-chain state machine. Week 3 moves into assets and composability, Week 4 into trust and infrastructure choices, Week 5 into production patterns, Week 6 into full protocol design, Week 7 into app integration, Week 8 into the Fiber Network infrastructure hackathon direction, and Week 9 into source-backed FiberOps build truth: real sources, read-only boundaries, diagnostics from evidence, and visible source gaps.
+Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. Week 2 turns that model into something you can build with: lock scripts versus type scripts, the three-field script struct, hash-type as an upgrade choice, the hash lock as a concrete lock-script walk-through, debugging through exit codes, and a counter as an on-chain state machine. Week 3 moves into assets and composability, Week 4 into trust and infrastructure choices, Week 5 into production patterns, Week 6 into full protocol design, Week 7 into app integration, Week 8 into the Fiber Network infrastructure hackathon direction, Week 9 into source-backed FiberOps build truth, and Week 10 into Reef as a technical CKB/Fiber diagnostics build: Fiber RPC objects, attempted payment routes, channel funding evidence, optional CCH coverage, and bounded observation history.
 
 The broader goal is not just to learn CKB terminology. It is to document the exploration clearly enough that I can use it to evaluate what I should build on CKB as the research progresses.
 
@@ -195,6 +196,24 @@ The exercise entry points are:
 - `36-hackathon-demo-truth-check.ts`
 
 Week 9 starts the hackathon build phase by aligning FiberOps with the current real-source product direction: Fiber RPC, CKB RPC, public routing data, local persistence, source coverage, read-only diagnostics, and explicit gaps for metrics, WebSocket events, logs, safe RPC posture, and optional CCH evidence.
+
+## Running the Week 10 exercises
+
+The Week 10 Reef build-contracts package uses the same typed Node workflow and runs cleanly with no funded credentials, live Fiber node, hosted Reef deployment, or broadcast path.
+
+```bash
+cd week10/reef-build-contracts
+npm test
+```
+
+The exercise entry points are:
+
+- `37-reef-fiber-object-model.ts`
+- `38-payment-route-diagnostics.ts`
+- `39-ckb-cch-evidence-boundary.ts`
+- `40-observation-storage-budget.ts`
+
+Week 10 captures the technical build arc from the Reef repository: Fiber RPC rows became node, peer, channel, payment, graph, route, and CCH objects; payment failure diagnostics tied attempted routes back to channel and peer evidence; channel outpoints connected Fiber state to CKB funding checks; and retained observations had to stay bounded enough to support incident history.
 
 ## Documentation workflow
 

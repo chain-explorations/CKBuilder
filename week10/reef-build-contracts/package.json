@@ -1,0 +1,19 @@
+{
+  "name": "reef-build-contracts",
+  "version": "1.0.0",
+  "description": "Week 10 Reef technical build exercises: Fiber objects, route diagnostics, CKB and CCH evidence, and observation storage budgets",
+  "main": "index.js",
+  "scripts": {
+    "start": "npm run all",
+    "all": "npm run exercise:37 && npm run exercise:38 && npm run exercise:39 && npm run exercise:40",
+    "exercise:37": "node --experimental-strip-types 37-reef-fiber-object-model.ts",
+    "exercise:38": "node --experimental-strip-types 38-payment-route-diagnostics.ts",
+    "exercise:39": "node --experimental-strip-types 39-ckb-cch-evidence-boundary.ts",
+    "exercise:40": "node --experimental-strip-types 40-observation-storage-budget.ts",
+    "test": "npm run all"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}

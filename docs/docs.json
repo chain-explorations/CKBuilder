@@ -76,6 +76,12 @@
             "pages": [
               "week-9/source-backed-fiberops"
             ]
+          },
+          {
+            "group": "Week 10",
+            "pages": [
+              "week-10/building-reef-payment-doctor"
+            ]
           }
         ]
       }
