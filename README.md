@@ -17,10 +17,11 @@ The published documentation lives at [ckb.danielasaboro.com](https://ckb.daniela
 - `week8/fiber-infrastructure/` contains the final learning-phase bridge into the Fiber Network infrastructure hackathon: a personal project brief, node health model, routing diagnostics, and build-readiness checklist for a Fiber dashboard/monitoring project.
 - `week9/fiberops-source-truth/` contains the first hackathon-build exercises for source-backed FiberOps: source states, read-only collector boundaries, evidence-derived diagnostics, and demo truth checks.
 - `week10/reef-build-contracts/` contains the Reef build-week exercises for Fiber objects, payment route diagnostics, CKB funding evidence, optional CCH coverage, and observation storage budgets.
+- `week11/fiber-incident-replay/` contains the Reef incident-replay exercises: success/failure/recovery sequences, route autopsy, CKB funding and peer correlation, and recovery without false causality.
 
 ## Current learning path
 
-Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. Week 2 turns that model into something you can build with: lock scripts versus type scripts, the three-field script struct, hash-type as an upgrade choice, the hash lock as a concrete lock-script walk-through, debugging through exit codes, and a counter as an on-chain state machine. Week 3 moves into assets and composability, Week 4 into trust and infrastructure choices, Week 5 into production patterns, Week 6 into full protocol design, Week 7 into app integration, Week 8 into the Fiber Network infrastructure hackathon direction, Week 9 into source-backed FiberOps build truth, and Week 10 into Reef as a technical CKB/Fiber diagnostics build: Fiber RPC objects, attempted payment routes, channel funding evidence, optional CCH coverage, and bounded observation history.
+Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. Week 2 turns that model into something you can build with: lock scripts versus type scripts, the three-field script struct, hash-type as an upgrade choice, the hash lock as a concrete lock-script walk-through, debugging through exit codes, and a counter as an on-chain state machine. Week 3 moves into assets and composability, Week 4 into trust and infrastructure choices, Week 5 into production patterns, Week 6 into full protocol design, Week 7 into app integration, Week 8 into the Fiber Network infrastructure hackathon direction, Week 9 into source-backed FiberOps build truth, Week 10 into Reef as a technical CKB/Fiber diagnostics build, and Week 11 into incident replay: retained Fiber payment rows, route autopsy, CKB funding correlation, and recovery without false causality.
 
 The broader goal is not just to learn CKB terminology. It is to document the exploration clearly enough that I can use it to evaluate what I should build on CKB as the research progresses.
 
@@ -214,6 +215,24 @@ The exercise entry points are:
 - `40-observation-storage-budget.ts`
 
 Week 10 captures the technical build arc from the Reef repository: Fiber RPC rows became node, peer, channel, payment, graph, route, and CCH objects; payment failure diagnostics tied attempted routes back to channel and peer evidence; channel outpoints connected Fiber state to CKB funding checks; and retained observations had to stay bounded enough to support incident history.
+
+## Running the Week 11 exercises
+
+The Week 11 Fiber incident replay package uses the same typed Node workflow and runs cleanly with no funded credentials, live Fiber node, hosted Reef deployment, or broadcast path.
+
+```bash
+cd week11/fiber-incident-replay
+npm test
+```
+
+The exercise entry points are:
+
+- `41-fiber-incident-sequence.ts`
+- `42-route-autopsy.ts`
+- `43-funding-and-peer-correlation.ts`
+- `44-recovery-without-causality.ts`
+
+Week 11 turns Reef diagnostics into incident replay: prove a success, a routed failure, and a later matching success from retained Fiber payment rows; preserve attempted route details without inventing failed-hop attribution; correlate route edges with peer state and CKB funding evidence; and state recovery without claiming causal repair.
 
 ## Documentation workflow
 

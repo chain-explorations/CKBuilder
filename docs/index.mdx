@@ -75,7 +75,7 @@ These docs start from that reality. The goal is not to throw isolated definition
   </Card>
 </CardGroup>
 
-<CardGroup cols={2}>
+<CardGroup cols={3}>
   <Card
     title="Week 9: Source-Backed FiberOps"
     icon="radar"
@@ -90,11 +90,18 @@ These docs start from that reality. The goal is not to throw isolated definition
   >
     The build week where Reef tied Fiber payment failures to routes, channels, peers, CKB funding evidence, CCH limits, and observation history.
   </Card>
+  <Card
+    title="Week 11: Replaying Fiber Failure"
+    icon="history"
+    href="/week-11/replaying-fiber-failure"
+  >
+    Incident replay from retained Fiber payment rows: baseline success, routed failure, route autopsy, CKB correlation, and recovery limits.
+  </Card>
 </CardGroup>
 
 ## Current focus
 
-The learning path now moves from the Week 1 mental-model reset into scripts, assets, infrastructure, production patterns, full protocol design, the app integration layer around that protocol, a Week 8 bridge into the Fiber Network infrastructure hackathon, a Week 9 source-backed FiberOps build chapter, and a Week 10 technical build chapter around Reef. It is still written from the perspective of a developer arriving with Solana and Ethereum assumptions, but the scope now reaches all the way to mainnet operations, application-level cell graphs, transaction pipelines, operator-facing infrastructure, real-source observability, Fiber payment routes, CKB funding evidence, and bounded diagnostic history.
+The learning path now moves from the Week 1 mental-model reset into scripts, assets, infrastructure, production patterns, full protocol design, the app integration layer around that protocol, a Week 8 bridge into the Fiber Network infrastructure hackathon, a Week 9 source-backed FiberOps build chapter, a Week 10 technical build chapter around Reef, and a Week 11 incident-replay chapter. It is still written from the perspective of a developer arriving with Solana and Ethereum assumptions, but the scope now reaches all the way to mainnet operations, application-level cell graphs, transaction pipelines, operator-facing infrastructure, real-source observability, Fiber payment routes, CKB funding evidence, bounded diagnostic history, and replaying failure without false causality.
 
 That means the content is intentionally opinionated:
 
@@ -108,5 +115,5 @@ That means the content is intentionally opinionated:
 If you are new to CKB but not new to blockchains, start here:
 
 1. Read the Week 1 bridge note.
-2. Work through the local exercises week by week from `week1/` through `week10/`.
+2. Work through the local exercises week by week from `week1/` through `week11/`.
 3. Use the docs pages as the conceptual spine and the local scripts as the concrete transaction walkthroughs.

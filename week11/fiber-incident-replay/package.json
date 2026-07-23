@@ -1,0 +1,19 @@
+{
+  "name": "fiber-incident-replay",
+  "version": "1.0.0",
+  "description": "Week 11 Fiber incident replay exercises: payment sequences, route autopsy, CKB funding correlation, and recovery limits",
+  "main": "index.js",
+  "scripts": {
+    "start": "npm run all",
+    "all": "npm run exercise:41 && npm run exercise:42 && npm run exercise:43 && npm run exercise:44",
+    "exercise:41": "node --experimental-strip-types 41-fiber-incident-sequence.ts",
+    "exercise:42": "node --experimental-strip-types 42-route-autopsy.ts",
+    "exercise:43": "node --experimental-strip-types 43-funding-and-peer-correlation.ts",
+    "exercise:44": "node --experimental-strip-types 44-recovery-without-causality.ts",
+    "test": "npm run all"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}

@@ -82,6 +82,12 @@
             "pages": [
               "week-10/building-reef-payment-doctor"
             ]
+          },
+          {
+            "group": "Week 11",
+            "pages": [
+              "week-11/replaying-fiber-failure"
+            ]
           }
         ]
       }
