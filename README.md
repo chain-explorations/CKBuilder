@@ -18,10 +18,11 @@ The published documentation lives at [ckb.danielasaboro.com](https://ckb.daniela
 - `week9/fiberops-source-truth/` contains the first hackathon-build exercises for source-backed FiberOps: source states, read-only collector boundaries, evidence-derived diagnostics, and demo truth checks.
 - `week10/reef-build-contracts/` contains the Reef build-week exercises for Fiber objects, payment route diagnostics, CKB funding evidence, optional CCH coverage, and observation storage budgets.
 - `week11/fiber-incident-replay/` contains the Reef incident-replay exercises: success/failure/recovery sequences, route autopsy, CKB funding and peer correlation, and recovery without false causality.
+- `week12/fiber-settlement-boundary/` contains the CKB/Fiber settlement exercises: channel state machines, commitment and revocation posture, CKB settlement evidence, and watchtower/dispute source limits.
 
 ## Current learning path
 
-Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. Week 2 turns that model into something you can build with: lock scripts versus type scripts, the three-field script struct, hash-type as an upgrade choice, the hash lock as a concrete lock-script walk-through, debugging through exit codes, and a counter as an on-chain state machine. Week 3 moves into assets and composability, Week 4 into trust and infrastructure choices, Week 5 into production patterns, Week 6 into full protocol design, Week 7 into app integration, Week 8 into the Fiber Network infrastructure hackathon direction, Week 9 into source-backed FiberOps build truth, Week 10 into Reef as a technical CKB/Fiber diagnostics build, and Week 11 into incident replay: retained Fiber payment rows, route autopsy, CKB funding correlation, and recovery without false causality.
+Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. Week 2 turns that model into something you can build with: lock scripts versus type scripts, the three-field script struct, hash-type as an upgrade choice, the hash lock as a concrete lock-script walk-through, debugging through exit codes, and a counter as an on-chain state machine. Week 3 moves into assets and composability, Week 4 into trust and infrastructure choices, Week 5 into production patterns, Week 6 into full protocol design, Week 7 into app integration, Week 8 into the Fiber Network infrastructure hackathon direction, Week 9 into source-backed FiberOps build truth, Week 10 into Reef as a technical CKB/Fiber diagnostics build, Week 11 into incident replay, and Week 12 back to the CKB settlement boundary: funding outpoints, commitment safety, close transactions, finality, and watchtower/dispute evidence limits.
 
 The broader goal is not just to learn CKB terminology. It is to document the exploration clearly enough that I can use it to evaluate what I should build on CKB as the research progresses.
 
@@ -233,6 +234,24 @@ The exercise entry points are:
 - `44-recovery-without-causality.ts`
 
 Week 11 turns Reef diagnostics into incident replay: prove a success, a routed failure, and a later matching success from retained Fiber payment rows; preserve attempted route details without inventing failed-hop attribution; correlate route edges with peer state and CKB funding evidence; and state recovery without claiming causal repair.
+
+## Running the Week 12 exercises
+
+The Week 12 Fiber settlement boundary package uses the same typed Node workflow and runs cleanly with no funded credentials, live Fiber node, hosted Reef deployment, or broadcast path.
+
+```bash
+cd week12/fiber-settlement-boundary
+npm test
+```
+
+The exercise entry points are:
+
+- `45-channel-as-ckb-state-machine.ts`
+- `46-commitment-and-revocation-model.ts`
+- `47-settlement-evidence-tracker.ts`
+- `48-watchtower-and-dispute-boundary.ts`
+
+Week 12 follows Fiber channel state back to CKB: a funded channel becomes a CKB-anchored state machine, commitment numbers separate latest state from stale state, close transactions require confirmation depth before final settlement, and watchtower or dispute posture stays unknown unless a real source exposes evidence.
 
 ## Documentation workflow
 

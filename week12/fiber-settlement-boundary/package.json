@@ -1,0 +1,19 @@
+{
+  "name": "fiber-settlement-boundary",
+  "version": "1.0.0",
+  "description": "Week 12 Fiber settlement boundary exercises: CKB-anchored channels, commitment safety, settlement evidence, and watchtower source limits",
+  "main": "index.js",
+  "scripts": {
+    "start": "npm run all",
+    "all": "npm run exercise:45 && npm run exercise:46 && npm run exercise:47 && npm run exercise:48",
+    "exercise:45": "node --experimental-strip-types 45-channel-as-ckb-state-machine.ts",
+    "exercise:46": "node --experimental-strip-types 46-commitment-and-revocation-model.ts",
+    "exercise:47": "node --experimental-strip-types 47-settlement-evidence-tracker.ts",
+    "exercise:48": "node --experimental-strip-types 48-watchtower-and-dispute-boundary.ts",
+    "test": "npm run all"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
