@@ -2,7 +2,7 @@
 
 CKBuilder is my public documentation of learning and exploring CKB from the perspective of someone coming from Solana. The repo tracks the mental model shift, working notes, and hands-on exercises that help me understand how CKB works and what kinds of things are worth building on it.
 
-The published documentation lives at [ckb.danielasaboro.com](https://ckb.danielasaboro.com/). That documentation is scheduled to receive weekly updates from `May 13, 2026` through `August 13, 2026`.
+The published documentation lives at [ckb.danielasaboro.com](https://ckb.danielasaboro.com/). That documentation is scheduled to receive weekly updates from `May 13, 2026` through `August 27, 2026`.
 
 ## What is in this repo
 
@@ -19,10 +19,11 @@ The published documentation lives at [ckb.danielasaboro.com](https://ckb.daniela
 - `week10/reef-build-contracts/` contains the Reef build-week exercises for Fiber objects, payment route diagnostics, CKB funding evidence, optional CCH coverage, and observation storage budgets.
 - `week11/fiber-incident-replay/` contains the Reef incident-replay exercises: success/failure/recovery sequences, route autopsy, CKB funding and peer correlation, and recovery without false causality.
 - `week12/fiber-settlement-boundary/` contains the CKB/Fiber settlement exercises: channel state machines, commitment and revocation posture, CKB settlement evidence, and watchtower/dispute source limits.
+- `week13/force-close-tlc-reconciliation/` contains the force-close TLC reconciliation exercises: exact proof mapping, outcome ambiguity, correlated snapshots, tenant isolation, idempotent replay, and preimage retention.
 
 ## Current learning path
 
-Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. Week 2 turns that model into something you can build with: lock scripts versus type scripts, the three-field script struct, hash-type as an upgrade choice, the hash lock as a concrete lock-script walk-through, debugging through exit codes, and a counter as an on-chain state machine. Week 3 moves into assets and composability, Week 4 into trust and infrastructure choices, Week 5 into production patterns, Week 6 into full protocol design, Week 7 into app integration, Week 8 into the Fiber Network infrastructure hackathon direction, Week 9 into source-backed FiberOps build truth, Week 10 into Reef as a technical CKB/Fiber diagnostics build, Week 11 into incident replay, and Week 12 back to the CKB settlement boundary: funding outpoints, commitment safety, close transactions, finality, and watchtower/dispute evidence limits.
+Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. Week 2 turns that model into something you can build with: lock scripts versus type scripts, the three-field script struct, hash-type as an upgrade choice, the hash lock as a concrete lock-script walk-through, debugging through exit codes, and a counter as an on-chain state machine. Week 3 moves into assets and composability, Week 4 into trust and infrastructure choices, Week 5 into production patterns, Week 6 into full protocol design, Week 7 into app integration, Week 8 into the Fiber Network infrastructure hackathon direction, Week 9 into source-backed FiberOps build truth, Week 10 into Reef as a technical CKB/Fiber diagnostics build, Week 11 into incident replay, Week 12 back to the CKB settlement boundary, and Week 13 into conservative TLC reconciliation after a force close: exact identity and proof mapping, correlation, idempotency, tenant isolation, retention, and honest uncertainty.
 
 The broader goal is not just to learn CKB terminology. It is to document the exploration clearly enough that I can use it to evaluate what I should build on CKB as the research progresses.
 
@@ -253,13 +254,31 @@ The exercise entry points are:
 
 Week 12 follows Fiber channel state back to CKB: a funded channel becomes a CKB-anchored state machine, commitment numbers separate latest state from stale state, close transactions require confirmation depth before final settlement, and watchtower or dispute posture stays unknown unless a real source exposes evidence.
 
+## Running the Week 13 exercises
+
+The Week 13 force-close TLC reconciliation package uses the same typed Node workflow and runs cleanly with deterministic local fixtures only: no Fiber node, CKB RPC, funded wallet, hosted Reef deployment, or broadcast path is required.
+
+```bash
+cd week13/force-close-tlc-reconciliation
+npm test
+```
+
+The exercise entry points are:
+
+- `49-force-close-tlc-outcomes.ts`
+- `50-exact-tlc-proof-mapping.ts`
+- `51-correlated-state-reconciliation.ts`
+- `52-idempotent-replay-and-retention.ts`
+
+Week 13 keeps the CKB/Fiber evidence boundary honest after a force close: map proofs to exact TLC identities, reject partial-hash and cross-direction shortcuts, leave missing or ambiguous evidence unknown, scope correlations to their payment session and tenant, apply duplicate observations once, and retain preimages until every relevant exact proof resolves.
+
 ## Documentation workflow
 
 The hosted docs are the main public record of this learning process.
 
 - Site URL: `https://ckb.danielasaboro.com/`
 - Source: `docs/`
-- Expected cadence: weekly updates through `August 13, 2026`
+- Expected cadence: weekly updates through `August 27, 2026`
 
 If you are contributing new material, keep the README, local exercises, and hosted docs aligned so the public learning path stays consistent.
 

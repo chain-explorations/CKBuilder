@@ -94,6 +94,12 @@
             "pages": [
               "week-12/from-fiber-channels-to-ckb-settlement"
             ]
+          },
+          {
+            "group": "Week 13",
+            "pages": [
+              "week-13/reconciling-tlcs-after-force-close"
+            ]
           }
         ]
       }

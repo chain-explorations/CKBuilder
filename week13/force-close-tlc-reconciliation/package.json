@@ -1,0 +1,19 @@
+{
+  "name": "force-close-tlc-reconciliation",
+  "version": "1.0.0",
+  "description": "Week 13 Fiber force-close TLC reconciliation exercises",
+  "main": "index.js",
+  "scripts": {
+    "start": "npm run all",
+    "all": "npm run exercise:49 && npm run exercise:50 && npm run exercise:51 && npm run exercise:52",
+    "exercise:49": "node --experimental-strip-types 49-force-close-tlc-outcomes.ts",
+    "exercise:50": "node --experimental-strip-types 50-exact-tlc-proof-mapping.ts",
+    "exercise:51": "node --experimental-strip-types 51-correlated-state-reconciliation.ts",
+    "exercise:52": "node --experimental-strip-types 52-idempotent-replay-and-retention.ts",
+    "test": "npm run all"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}

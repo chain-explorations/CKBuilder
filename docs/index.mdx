@@ -99,7 +99,7 @@ These docs start from that reality. The goal is not to throw isolated definition
   </Card>
 </CardGroup>
 
-<CardGroup cols={1}>
+<CardGroup cols={2}>
   <Card
     title="Week 12: Fiber to CKB Settlement"
     icon="landmark"
@@ -107,11 +107,18 @@ These docs start from that reality. The goal is not to throw isolated definition
   >
     Follow Fiber channel state back to CKB: funding outpoints, commitment safety, close transactions, finality, and watchtower limits.
   </Card>
+  <Card
+    title="Week 13: Force-Close TLC Reconciliation"
+    icon="git-compare-arrows"
+    href="/week-13/reconciling-tlcs-after-force-close"
+  >
+    Reconcile force-closed TLCs with exact identities, CKB proof boundaries, correlation, idempotency, retention, and honest unknowns.
+  </Card>
 </CardGroup>
 
 ## Current focus
 
-The learning path now moves from the Week 1 mental-model reset into scripts, assets, infrastructure, production patterns, full protocol design, the app integration layer around that protocol, a Week 8 bridge into the Fiber Network infrastructure hackathon, a Week 9 source-backed FiberOps build chapter, a Week 10 technical build chapter around Reef, a Week 11 incident-replay chapter, and a Week 12 settlement-boundary chapter. It is still written from the perspective of a developer arriving with Solana and Ethereum assumptions, but the scope now reaches all the way to mainnet operations, application-level cell graphs, transaction pipelines, operator-facing infrastructure, real-source observability, Fiber payment routes, CKB funding evidence, bounded diagnostic history, replaying failure without false causality, and CKB settlement evidence for Fiber channels.
+The learning path now moves from the Week 1 mental-model reset into scripts, assets, infrastructure, production patterns, full protocol design, the app integration layer around that protocol, a Week 8 bridge into the Fiber Network infrastructure hackathon, a Week 9 source-backed FiberOps build chapter, a Week 10 technical build chapter around Reef, a Week 11 incident-replay chapter, a Week 12 settlement-boundary chapter, and Week 13’s force-close TLC reconciliation chapter. It is still written from the perspective of a developer arriving with Solana and Ethereum assumptions, but the scope now reaches all the way to mainnet operations, application-level cell graphs, transaction pipelines, operator-facing infrastructure, real-source observability, Fiber payment routes, CKB funding evidence, bounded diagnostic history, replaying failure without false causality, CKB settlement evidence for Fiber channels, and conservative TLC proof mapping after a force close.
 
 That means the content is intentionally opinionated:
 
@@ -125,5 +132,5 @@ That means the content is intentionally opinionated:
 If you are new to CKB but not new to blockchains, start here:
 
 1. Read the Week 1 bridge note.
-2. Work through the local exercises week by week from `week1/` through `week12/`.
+2. Work through the local exercises week by week from `week1/` through `week13/`.
 3. Use the docs pages as the conceptual spine and the local scripts as the concrete transaction walkthroughs.
