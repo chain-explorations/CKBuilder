@@ -20,10 +20,11 @@ The published documentation lives at [ckb.danielasaboro.com](https://ckb.daniela
 - `week11/fiber-incident-replay/` contains the Reef incident-replay exercises: success/failure/recovery sequences, route autopsy, CKB funding and peer correlation, and recovery without false causality.
 - `week12/fiber-settlement-boundary/` contains the CKB/Fiber settlement exercises: channel state machines, commitment and revocation posture, CKB settlement evidence, and watchtower/dispute source limits.
 - `week13/force-close-tlc-reconciliation/` contains the force-close TLC reconciliation exercises: exact proof mapping, outcome ambiguity, correlated snapshots, tenant isolation, idempotent replay, and preimage retention.
+- `week14/durable-recovery-storage/` contains durable recovery exercises for atomic writes, ordered migrations, identity-bound backup/restore, and idempotent restart planning.
 
 ## Current learning path
 
-Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. Week 2 turns that model into something you can build with: lock scripts versus type scripts, the three-field script struct, hash-type as an upgrade choice, the hash lock as a concrete lock-script walk-through, debugging through exit codes, and a counter as an on-chain state machine. Week 3 moves into assets and composability, Week 4 into trust and infrastructure choices, Week 5 into production patterns, Week 6 into full protocol design, Week 7 into app integration, Week 8 into the Fiber Network infrastructure hackathon direction, Week 9 into source-backed FiberOps build truth, Week 10 into Reef as a technical CKB/Fiber diagnostics build, Week 11 into incident replay, Week 12 back to the CKB settlement boundary, and Week 13 into conservative TLC reconciliation after a force close: exact identity and proof mapping, correlation, idempotency, tenant isolation, retention, and honest uncertainty.
+Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. The path then moves through scripts, assets, infrastructure, production, protocol design, application integration, and Fiber operations. Weeks 11–13 descend from incident replay into the CKB settlement boundary and exact force-close TLC reconciliation. Week 14 makes that reconciliation durable across crashes, migrations, backup/restore, and process restarts.
 
 The broader goal is not just to learn CKB terminology. It is to document the exploration clearly enough that I can use it to evaluate what I should build on CKB as the research progresses.
 
@@ -271,6 +272,24 @@ The exercise entry points are:
 - `52-idempotent-replay-and-retention.ts`
 
 Week 13 keeps the CKB/Fiber evidence boundary honest after a force close: map proofs to exact TLC identities, reject partial-hash and cross-direction shortcuts, leave missing or ambiguous evidence unknown, scope correlations to their payment session and tenant, apply duplicate observations once, and retain preimages until every relevant exact proof resolves.
+
+## Running the Week 14 exercises
+
+The Week 14 package models operational recovery with deterministic local state and Node's built-in APIs. It does not open a real Fiber database or mutate a node data directory.
+
+```bash
+cd week14/durable-recovery-storage
+npm test
+```
+
+The exercise entry points are:
+
+- `53-durable-write-boundaries.ts`
+- `54-ordered-idempotent-migrations.ts`
+- `55-backup-restore-integrity.ts`
+- `56-restart-recovery-invariants.ts`
+
+Week 14 makes recovery explicit: publish correlated records atomically, migrate through verified ordered edges, distrust backup images until identity and integrity checks pass, and rebuild restart work from durable intent plus exact committed chain evidence.
 
 ## Documentation workflow
 

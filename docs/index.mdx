@@ -116,9 +116,19 @@ These docs start from that reality. The goal is not to throw isolated definition
   </Card>
 </CardGroup>
 
+<CardGroup cols={1}>
+  <Card
+    title="Week 14: Durable Recovery"
+    icon="database-backup"
+    href="/week-14/durable-storage-migrations-and-restart-recovery"
+  >
+    Carry exact settlement state safely through crashes, schema migrations, backup/restore, and idempotent process restarts.
+  </Card>
+</CardGroup>
+
 ## Current focus
 
-The learning path now moves from the Week 1 mental-model reset into scripts, assets, infrastructure, production patterns, full protocol design, the app integration layer around that protocol, a Week 8 bridge into the Fiber Network infrastructure hackathon, a Week 9 source-backed FiberOps build chapter, a Week 10 technical build chapter around Reef, a Week 11 incident-replay chapter, a Week 12 settlement-boundary chapter, and Week 13’s force-close TLC reconciliation chapter. It is still written from the perspective of a developer arriving with Solana and Ethereum assumptions, but the scope now reaches all the way to mainnet operations, application-level cell graphs, transaction pipelines, operator-facing infrastructure, real-source observability, Fiber payment routes, CKB funding evidence, bounded diagnostic history, replaying failure without false causality, CKB settlement evidence for Fiber channels, and conservative TLC proof mapping after a force close.
+The learning path now moves from the Week 1 mental-model reset through scripts, assets, infrastructure, production patterns, protocol design, application integration, Fiber diagnostics, incident replay, CKB settlement, exact TLC reconciliation, and Week 14’s durable recovery boundary. The scope now reaches atomic local transitions, schema evolution, backup validation, and restart-safe reconciliation without confusing local persistence with CKB consensus.
 
 That means the content is intentionally opinionated:
 
@@ -132,5 +142,5 @@ That means the content is intentionally opinionated:
 If you are new to CKB but not new to blockchains, start here:
 
 1. Read the Week 1 bridge note.
-2. Work through the local exercises week by week from `week1/` through `week13/`.
+2. Work through the local exercises week by week from `week1/` through `week14/`.
 3. Use the docs pages as the conceptual spine and the local scripts as the concrete transaction walkthroughs.

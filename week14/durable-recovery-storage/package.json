@@ -1,0 +1,16 @@
+{
+  "name": "durable-recovery-storage",
+  "version": "1.0.0",
+  "description": "Week 14 Fiber durable storage and restart recovery exercises",
+  "scripts": {
+    "start": "npm run all",
+    "all": "npm run exercise:53 && npm run exercise:54 && npm run exercise:55 && npm run exercise:56",
+    "exercise:53": "node --experimental-strip-types 53-durable-write-boundaries.ts",
+    "exercise:54": "node --experimental-strip-types 54-ordered-idempotent-migrations.ts",
+    "exercise:55": "node --experimental-strip-types 55-backup-restore-integrity.ts",
+    "exercise:56": "node --experimental-strip-types 56-restart-recovery-invariants.ts",
+    "test": "npm run all"
+  },
+  "license": "ISC",
+  "type": "module"
+}
