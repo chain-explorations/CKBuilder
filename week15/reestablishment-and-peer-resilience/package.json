@@ -1,0 +1,16 @@
+{
+  "name": "reestablishment-and-peer-resilience",
+  "version": "1.0.0",
+  "description": "Week 15 Fiber reestablishment, retry, gossip, and peer resilience exercises",
+  "scripts": {
+    "start": "npm run all",
+    "all": "npm run exercise:57 && npm run exercise:58 && npm run exercise:59 && npm run exercise:60",
+    "exercise:57": "node --experimental-strip-types 57-channel-reestablishment-ordering.ts",
+    "exercise:58": "node --experimental-strip-types 58-attempt-scoped-retry.ts",
+    "exercise:59": "node --experimental-strip-types 59-gossip-sync-recovery.ts",
+    "exercise:60": "node --experimental-strip-types 60-adversarial-peer-budgets.ts",
+    "test": "npm run all"
+  },
+  "license": "ISC",
+  "type": "module"
+}

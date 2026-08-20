@@ -21,10 +21,11 @@ The published documentation lives at [ckb.danielasaboro.com](https://ckb.daniela
 - `week12/fiber-settlement-boundary/` contains the CKB/Fiber settlement exercises: channel state machines, commitment and revocation posture, CKB settlement evidence, and watchtower/dispute source limits.
 - `week13/force-close-tlc-reconciliation/` contains the force-close TLC reconciliation exercises: exact proof mapping, outcome ambiguity, correlated snapshots, tenant isolation, idempotent replay, and preimage retention.
 - `week14/durable-recovery-storage/` contains durable recovery exercises for atomic writes, ordered migrations, identity-bound backup/restore, and idempotent restart planning.
+- `week15/reestablishment-and-peer-resilience/` contains reconnect-ordering, attempt-scoped retry, gossip recovery, and bounded adversarial-peer exercises.
 
 ## Current learning path
 
-Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. The path then moves through scripts, assets, infrastructure, production, protocol design, application integration, and Fiber operations. Weeks 11–13 descend from incident replay into the CKB settlement boundary and exact force-close TLC reconciliation. Week 14 makes that reconciliation durable across crashes, migrations, backup/restore, and process restarts.
+Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. The path then moves through scripts, assets, infrastructure, production, protocol design, application integration, and Fiber operations. Weeks 11–13 descend from incident replay into the CKB settlement boundary and exact force-close TLC reconciliation. Week 14 makes that reconciliation durable; Week 15 brings recovered nodes back to peers through ordered channel reestablishment, exact retries, resilient gossip, and bounded traffic.
 
 The broader goal is not just to learn CKB terminology. It is to document the exploration clearly enough that I can use it to evaluate what I should build on CKB as the research progresses.
 
@@ -290,6 +291,22 @@ The exercise entry points are:
 - `56-restart-recovery-invariants.ts`
 
 Week 14 makes recovery explicit: publish correlated records atomically, migrate through verified ordered edges, distrust backup images until identity and integrity checks pass, and rebuild restart work from durable intent plus exact committed chain evidence.
+
+## Running the Week 15 exercises
+
+```bash
+cd week15/reestablishment-and-peer-resilience
+npm test
+```
+
+The exercise entry points are:
+
+- `57-channel-reestablishment-ordering.ts`
+- `58-attempt-scoped-retry.ts`
+- `59-gossip-sync-recovery.ts`
+- `60-adversarial-peer-budgets.ts`
+
+Week 15 makes reconnect work explicit: verify channel state before replay, retry only exact failed attempts, advance gossip checkpoints only through contiguous verified messages, rotate stalled peers, and bound inbound work before expensive processing.
 
 ## Documentation workflow
 
