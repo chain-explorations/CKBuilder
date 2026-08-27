@@ -1,0 +1,105 @@
+---
+title: "From Mobile Client to CKB Settlement"
+description: "Week 16 synthesizes tenant-isolated hosted Fiber, typed remote signing, offline TLC delivery, and exact CKB settlement evidence."
+icon: "mobile-signal"
+---
+
+# From Mobile Client to CKB Settlement
+
+Weeks 12–15 built a chain of increasingly strict invariants:
+
+1. Fiber channel claims eventually meet CKB settlement evidence.
+2. A force-close proof resolves one exact direction-aware TLC, not every same-hash record.
+3. That reconciliation must survive crashes, migrations, backup/restore, and restart.
+4. A recovered node must reestablish and synchronize without stale replay or unbounded peer work.
+
+Week 16 asks whether those rules can support a mobile wallet that is not always online.
+
+The proposed answer is a hosted liquidity service provider (LSP): one public Fiber trampoline stays connected, while tenant-scoped Fiber data planes can be hydrated on demand. The mobile client retains a remote signing boundary, and the LSP may buffer an upstream TLC while the recipient is offline.
+
+This chapter’s most important classification comes first:
+
+`Hosted multi-tenant LSP support and the remote signer are design/prototype direction after Fiber v0.9.0—not released production-safe behavior.`
+
+The source is Fiber’s open [multi-tenant hosted LSP design issue #1625](https://github.com/nervosnetwork/fiber/issues/1625), reviewed against the work-in-progress [hosted baseline PR #1623](https://github.com/nervosnetwork/fiber/pull/1623) and a remote-signer integration draft. The design reports substantial branch coverage, but it also records incomplete CI, signer policy, continuation journaling, credential recovery, and watchtower work. Week 16 preserves those caveats.
+
+## One public network plane, many private tenant data planes
+
+The architecture separates Public T—the operator’s publicly reachable Fiber node and trampoline—from Hosted Tenant U. Public T owns P2P connections, gossip, public routing, and public liquidity. Each tenant owns a namespace containing its private channel, invoices, payment sessions, and attempts. A hosted tenant does not run another public network stack.
+
+One physical store does not imply one authorization domain. Every key, index, actor name, channel binding, RPC context, quota, and delivery record must include or derive from the tenant scope. A tenant credential selects the execution context; accepting a caller-supplied `tenant_id` beside an unrelated credential would recreate the confused-deputy problem.
+
+Exercise 61 signs the complete role/tenant/method claims in a teaching token, derives the store prefix from the verified credential, and maintains a separate channel-owner index. It rejects modified tenant claims, methods outside the allowlist, operator-to-tenant authority escalation, arbitrary public peer channels, and cross-tenant channel dispatch.
+
+The real proposal uses tenant-scoped Biscuit credentials and one restricted private channel between each tenant and Public T. The exercise’s HMAC token is only a compact way to make the authorization invariant executable.
+
+## Remote signing means typed intent, not “please sign this hash”
+
+A remote signer helps only if the client understands and constrains what it signs. The proposed SDK owns the RootKey, RootSigner, channel keys, commitment/TLC secrets, and MuSig2 secret nonces. The hosted node receives public material, typed signing requests, signatures, and idempotency receipts. It must not silently fall back to a local signer for an external-signer channel.
+
+Exercise 62 uses an actual Ed25519 client keypair to demonstrate the boundary. The node persists a canonical typed request and stable request ID. The client signs those exact bytes. The node verifies tenant context, request identity, content, key binding, signature, and next public material before producing one peer side effect. Identical submissions return `AlreadyApplied`; changed continuation material is a conflict; rejected submissions leave the channel paused.
+
+The cryptographic algorithm and request encoding are teaching choices, not Fiber’s channel-signing scheme. The design’s deeper lesson is that approval binds to readable protocol intent: commitment outputs, balances, TLC changes, expiries, fees, counters, state roots, and preimage policy. Structural binding alone is not a complete wallet policy.
+
+The proposal explicitly lists production blockers: a complete fail-closed signer policy, crash-recoverable continuation journal, external-signer watchtower/TLC-spend flow, credential recovery and rotation, signer readiness integration, and standalone SDK-agent end-to-end coverage. Moving keys out of the host is not enough to claim non-custodial production safety.
+
+## Offline delivery buffers a TLC, not money in an account
+
+An offline recipient cannot sign a new channel transition immediately. A watchtower cannot accept that new TLC for them, and a hold invoice applies after a final TLC has already been accepted. The hosted design therefore lets Public T keep one concrete upstream TLC pending while it activates the tenant and attempts delivery over the real private channel.
+
+The state bridge is explicit:
+
+`Deferred -> Dispatching -> InFlight -> SettlingUpstream -> Succeeded | Failed`
+
+The delivery is persisted before downstream dispatch. Its primary identity is the incoming channel and direction-aware TLC ID; payment hash is a secondary lookup. Admission validates a unique internal registration, canonical full hash, amount, asset, expiry, private-channel binding, duplicate state, success state, and global/per-tenant quotas.
+
+The deadline is the earliest of the invoice buffer window, operator maximum, registration expiry, and upstream expiry after reserving downstream delta plus a settlement safety margin. If no safe window remains, Public T fails the upstream TLC immediately. It must not wait until the last possible second and discover it cannot safely commit the result.
+
+Exercise 63 keeps the payer in flight while the tenant is offline. No internal LSP balance is credited. Once runtime, channel, and signer are ready, one downstream payment is created. Only a valid full-hash preimage from downstream success permits fulfillment of the exact upstream TLC. Amount mismatch, malformed hash, ambiguous same-hash registrations, unsafe expiry, and exhausted quota are rejected. Every non-final phase has a restart action, including “find an existing downstream payment before creating another.”
+
+Buffered upstream MPP aggregation is deliberately outside the model, matching the proposal’s MVP boundary.
+
+## Follow one payment all the way back to CKB
+
+Exercise 64 is the course synthesis:
+
+1. A mobile RootSigner authorizes tenant registration.
+2. The tenant creates a signed invoice with Public T as a trampoline hint.
+3. An external payer sends an ordinary trampoline payment; no tenant ID enters the public Fiber wire.
+4. Public T persists the exact incoming delivery before any downstream side effect.
+5. The supervisor hydrates the tenant and restores its private channel.
+6. The mobile ChannelSigner approves one typed commitment request.
+7. Public T delivers over a real private Fiber channel.
+8. Downstream success returns the preimage.
+9. Public T fulfills the exact upstream TLC idempotently.
+10. If the private channel later force-closes, reconciliation still requires exact tenant/channel/direction/TLC/full-hash lineage and sufficient CKB confirmations.
+
+That final step matters. Hosted architecture does not replace the settlement boundary. The [CKB transaction model](https://docs.nervos.org/docs/getting-started/how-ckb-works) still determines where on-chain state is consumed and created, and Week 13’s exact proof rules still decide what a local application may conclude.
+
+## Verified behavior versus future direction
+
+| Classification | Week 16 claim |
+| --- | --- |
+| CKB consensus/transaction behavior | Confirmed transaction/cell evidence remains the final on-chain settlement boundary. |
+| Verified Fiber v0.9.0 behavior | Force-close TLC settlement, restart recovery, reestablishment, retry, gossip, and resource hardening provide foundations used in the synthesis. |
+| Hosted branch/design evidence | Issue #1625 and PR #1623 describe tenant actors, namespaces, tokens, private transport, quotas, delivery records, and current prototype coverage. |
+| Remote-signer POC | Typed requests, client-held channel secrets, public material, and idempotency receipts are infrastructure work with documented blockers. |
+| Simplified local teaching model | HMAC credentials, Ed25519 signing, Maps, exact quota numbers, delivery fixtures, and the combined audit trace are not production Fiber formats. |
+
+The official [Fiber overview](https://www.nervos.org/knowledge-base/what_is_fiber) supplies the stable channel/trampoline context. The [Fiber v0.9.0 release](https://github.com/nervosnetwork/fiber/releases/tag/v0.9.0) anchors only the released foundations. The [August 2026 development report](https://github.com/nervosnetwork/fiber/discussions/1610) identifies hosted LSP, multi-tenant trampoline, remote signing, and buffered delivery as continuing direction.
+
+## Run the exercises
+
+```bash
+cd week16/hosted-lsp-synthesis
+npm test
+```
+
+- `61-tenant-isolated-data-plane.ts` enforces credential, namespace, method, and private-channel ownership boundaries.
+- `62-typed-remote-signing.ts` binds a client signature to one typed request and makes identical submission replay idempotent.
+- `63-buffered-offline-delivery.ts` persists exact upstream TLC delivery, applies safe deadlines/quotas, and recovers every non-final phase.
+- `64-mobile-to-ckb-settlement-synthesis.ts` prints the complete mobile-to-trampoline-to-private-channel-to-CKB evidence trace.
+
+As throughout the course, [CKB Quest](https://ckb-quest.vercel.app/) inspires visible executable checkpoints and [Nervos Nation](https://nervosnation.com/) remains an ecosystem learning reference rather than protocol authority.
+
+Week 16 closes the arc without pretending the research is finished. A credible hosted mobile architecture must keep three truths separate: what CKB consensus proves, what released Fiber implements, and what a promising design still needs before users should trust it with production signing and offline settlement.

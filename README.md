@@ -22,10 +22,11 @@ The published documentation lives at [ckb.danielasaboro.com](https://ckb.daniela
 - `week13/force-close-tlc-reconciliation/` contains the force-close TLC reconciliation exercises: exact proof mapping, outcome ambiguity, correlated snapshots, tenant isolation, idempotent replay, and preimage retention.
 - `week14/durable-recovery-storage/` contains durable recovery exercises for atomic writes, ordered migrations, identity-bound backup/restore, and idempotent restart planning.
 - `week15/reestablishment-and-peer-resilience/` contains reconnect-ordering, attempt-scoped retry, gossip recovery, and bounded adversarial-peer exercises.
+- `week16/hosted-lsp-synthesis/` contains the hosted-LSP synthesis: tenant isolation, typed remote signing, buffered offline delivery, and an exact mobile-to-CKB evidence trace.
 
 ## Current learning path
 
-Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. The path then moves through scripts, assets, infrastructure, production, protocol design, application integration, and Fiber operations. Weeks 11–13 descend from incident replay into the CKB settlement boundary and exact force-close TLC reconciliation. Week 14 makes that reconciliation durable; Week 15 brings recovered nodes back to peers through ordered channel reestablishment, exact retries, resilient gossip, and bounded traffic.
+Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. The path then moves through scripts, assets, infrastructure, production, protocol design, application integration, and Fiber operations. Weeks 11–13 descend from incident replay into CKB settlement and exact force-close TLC reconciliation. Weeks 14–15 add durable recovery and adversarial network reestablishment. Week 16 synthesizes the arc as a carefully classified hosted mobile/LSP design that still ends at exact CKB evidence.
 
 The broader goal is not just to learn CKB terminology. It is to document the exploration clearly enough that I can use it to evaluate what I should build on CKB as the research progresses.
 
@@ -307,6 +308,22 @@ The exercise entry points are:
 - `60-adversarial-peer-budgets.ts`
 
 Week 15 makes reconnect work explicit: verify channel state before replay, retry only exact failed attempts, advance gossip checkpoints only through contiguous verified messages, rotate stalled peers, and bound inbound work before expensive processing.
+
+## Running the Week 16 exercises
+
+```bash
+cd week16/hosted-lsp-synthesis
+npm test
+```
+
+The exercise entry points are:
+
+- `61-tenant-isolated-data-plane.ts`
+- `62-typed-remote-signing.ts`
+- `63-buffered-offline-delivery.ts`
+- `64-mobile-to-ckb-settlement-synthesis.ts`
+
+Week 16 keeps future architecture separate from released behavior while testing its core safety claims: tenant-scoped authorization, client-owned signing authority, durable exact-TLC buffering rather than an internal balance, and a full evidence trace from mobile intent to confirmed CKB settlement.
 
 ## Documentation workflow
 

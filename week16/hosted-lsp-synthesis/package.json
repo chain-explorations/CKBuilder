@@ -1,0 +1,16 @@
+{
+  "name": "hosted-lsp-synthesis",
+  "version": "1.0.0",
+  "description": "Week 16 hosted LSP, remote signing, offline delivery, and CKB settlement synthesis",
+  "scripts": {
+    "start": "npm run all",
+    "all": "npm run exercise:61 && npm run exercise:62 && npm run exercise:63 && npm run exercise:64",
+    "exercise:61": "node --experimental-strip-types 61-tenant-isolated-data-plane.ts",
+    "exercise:62": "node --experimental-strip-types 62-typed-remote-signing.ts",
+    "exercise:63": "node --experimental-strip-types 63-buffered-offline-delivery.ts",
+    "exercise:64": "node --experimental-strip-types 64-mobile-to-ckb-settlement-synthesis.ts",
+    "test": "npm run all"
+  },
+  "license": "ISC",
+  "type": "module"
+}

@@ -112,6 +112,12 @@
             "pages": [
               "week-15/reestablishment-retry-and-peer-resilience"
             ]
+          },
+          {
+            "group": "Week 16",
+            "pages": [
+              "week-16/from-mobile-client-to-ckb-settlement"
+            ]
           }
         ]
       }
