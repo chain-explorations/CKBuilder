@@ -1,0 +1,15 @@
+{
+  "name": "hosted-lsp-production-readiness",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Week 17 crash safety, signer policy, failure containment, and evidence gates for hosted LSP production readiness",
+  "type": "module",
+  "scripts": {
+    "exercise:65": "node --experimental-strip-types 65-crash-journaled-signer-continuation.ts",
+    "exercise:66": "node --experimental-strip-types 66-fail-closed-wallet-policy.ts",
+    "exercise:67": "node --experimental-strip-types 67-hosted-service-failure-containment.ts",
+    "exercise:68": "node --experimental-strip-types 68-production-readiness-evidence-gate.ts",
+    "all": "npm run exercise:65 && npm run exercise:66 && npm run exercise:67 && npm run exercise:68",
+    "test": "npm run all"
+  }
+}

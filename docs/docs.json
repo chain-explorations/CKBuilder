@@ -118,6 +118,12 @@
             "pages": [
               "week-16/from-mobile-client-to-ckb-settlement"
             ]
+          },
+          {
+            "group": "Week 17",
+            "pages": [
+              "week-17/from-hosted-lsp-poc-to-production-readiness"
+            ]
           }
         ]
       }
