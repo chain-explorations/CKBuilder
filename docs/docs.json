@@ -124,6 +124,12 @@
             "pages": [
               "week-17/from-hosted-lsp-poc-to-production-readiness"
             ]
+          },
+          {
+            "group": "Week 18",
+            "pages": [
+              "week-18/selecting-the-exact-force-close-snapshot"
+            ]
           }
         ]
       }

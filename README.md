@@ -2,7 +2,7 @@
 
 CKBuilder is my public documentation of learning and exploring CKB from the perspective of someone coming from Solana. The repo tracks the mental model shift, working notes, and hands-on exercises that help me understand how CKB works and what kinds of things are worth building on it.
 
-The published documentation lives at [ckb.danielasaboro.com](https://ckb.danielasaboro.com/). That documentation is scheduled to receive weekly updates from `May 13, 2026` through `September 3, 2026`.
+The published documentation lives at [ckb.danielasaboro.com](https://ckb.danielasaboro.com/). That documentation is scheduled to receive weekly updates from `May 13, 2026` through `September 10, 2026`.
 
 ## What is in this repo
 
@@ -24,10 +24,11 @@ The published documentation lives at [ckb.danielasaboro.com](https://ckb.daniela
 - `week15/reestablishment-and-peer-resilience/` contains reconnect-ordering, attempt-scoped retry, gossip recovery, and bounded adversarial-peer exercises.
 - `week16/hosted-lsp-synthesis/` contains the hosted-LSP synthesis: tenant isolation, typed remote signing, buffered offline delivery, and an exact mobile-to-CKB evidence trace.
 - `week17/hosted-lsp-production-readiness/` turns the hosted prototype's open gaps into crash-journal, semantic signing-policy, failure-containment, and release-evidence exercises.
+- `week18/exact-force-close-snapshot-recovery/` authenticates the exact published commitment snapshot, persists shutdown evidence, and prevents global preimages from resolving forwarded TLCs.
 
 ## Current learning path
 
-Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. The path then moves through scripts, assets, infrastructure, production, protocol design, application integration, and Fiber operations. Weeks 11–13 descend from incident replay into CKB settlement and exact force-close TLC reconciliation. Weeks 14–15 add durable recovery and adversarial network reestablishment. Week 16 synthesizes the arc as a hosted mobile/LSP design; Week 17 asks what evidence that prototype still needs before it can be called production-ready.
+Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. The path then moves through scripts, assets, infrastructure, production, protocol design, application integration, and Fiber operations. Weeks 11–13 descend from incident replay into CKB settlement and exact force-close TLC reconciliation. Weeks 14–17 add durable recovery, adversarial reestablishment, hosted-mobile synthesis, and production evidence gates. Week 18 authenticates the exact historical commitment state before any TLC outcome is inferred.
 
 The broader goal is not just to learn CKB terminology. It is to document the exploration clearly enough that I can use it to evaluate what I should build on CKB as the research progresses.
 
@@ -342,13 +343,29 @@ The exercise entry points are:
 
 Week 17 refuses to turn prototype confidence into a release claim. It crash-tests every signing continuation boundary, validates semantic wallet intent, contains tenant failures without disabling the public trampoline, and prints the authoritative evidence still missing from a production gate.
 
+## Running the Week 18 exercises
+
+```bash
+cd week18/exact-force-close-snapshot-recovery
+npm test
+```
+
+The exercise entry points are:
+
+- `69-commitment-snapshot-selection.ts`
+- `70-durable-shutdown-settlement-record.ts`
+- `71-local-preimage-scope.ts`
+- `72-exact-settlement-recovery-audit.ts`
+
+Week 18 selects the commitment history actually published on CKB, makes its recovery evidence durable across actor loss and restart, and keeps node-global same-hash preimages from falsely fulfilling forwarded TLCs.
+
 ## Documentation workflow
 
 The hosted docs are the main public record of this learning process.
 
 - Site URL: `https://ckb.danielasaboro.com/`
 - Source: `docs/`
-- Expected cadence: weekly updates through `September 3, 2026`
+- Expected cadence: weekly updates through `September 10, 2026`
 
 If you are contributing new material, keep the README, local exercises, and hosted docs aligned so the public learning path stays consistent.
 

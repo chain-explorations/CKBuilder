@@ -1,0 +1,15 @@
+{
+  "name": "exact-force-close-snapshot-recovery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Week 18 exact commitment snapshot selection and scoped preimage reconciliation",
+  "type": "module",
+  "scripts": {
+    "exercise:69": "node --experimental-strip-types 69-commitment-snapshot-selection.ts",
+    "exercise:70": "node --experimental-strip-types 70-durable-shutdown-settlement-record.ts",
+    "exercise:71": "node --experimental-strip-types 71-local-preimage-scope.ts",
+    "exercise:72": "node --experimental-strip-types 72-exact-settlement-recovery-audit.ts",
+    "all": "npm run exercise:69 && npm run exercise:70 && npm run exercise:71 && npm run exercise:72",
+    "test": "npm run all"
+  }
+}
