@@ -1,0 +1,15 @@
+{
+  "name": "ckb-release-integrity-rollout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Week 19 CKB v0.210.0 artifact integrity and staged rollout evidence",
+  "type": "module",
+  "scripts": {
+    "exercise:73": "node --experimental-strip-types 73-signed-artifact-verification.ts",
+    "exercise:74": "node --experimental-strip-types 74-chain-compatibility-and-checkpoint.ts",
+    "exercise:75": "node --experimental-strip-types 75-staged-node-rollout.ts",
+    "exercise:76": "node --experimental-strip-types 76-release-evidence-manifest.ts",
+    "all": "npm run exercise:73 && npm run exercise:74 && npm run exercise:75 && npm run exercise:76",
+    "test": "npm run all"
+  }
+}

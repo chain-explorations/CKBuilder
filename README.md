@@ -2,7 +2,7 @@
 
 CKBuilder is my public documentation of learning and exploring CKB from the perspective of someone coming from Solana. The repo tracks the mental model shift, working notes, and hands-on exercises that help me understand how CKB works and what kinds of things are worth building on it.
 
-The published documentation lives at [ckb.danielasaboro.com](https://ckb.danielasaboro.com/). That documentation is scheduled to receive weekly updates from `May 13, 2026` through `September 10, 2026`.
+The published documentation lives at [ckb.danielasaboro.com](https://ckb.danielasaboro.com/). That documentation is scheduled to receive weekly updates from `May 13, 2026` through `September 17, 2026`.
 
 ## What is in this repo
 
@@ -25,10 +25,11 @@ The published documentation lives at [ckb.danielasaboro.com](https://ckb.daniela
 - `week16/hosted-lsp-synthesis/` contains the hosted-LSP synthesis: tenant isolation, typed remote signing, buffered offline delivery, and an exact mobile-to-CKB evidence trace.
 - `week17/hosted-lsp-production-readiness/` turns the hosted prototype's open gaps into crash-journal, semantic signing-policy, failure-containment, and release-evidence exercises.
 - `week18/exact-force-close-snapshot-recovery/` authenticates the exact published commitment snapshot, persists shutdown evidence, and prevents global preimages from resolving forwarded TLCs.
+- `week19/ckb-release-integrity-rollout/` verifies CKB release artifacts, binds compatibility/checkpoints to a chain, and gates staged rollout and rollback on fresh evidence.
 
 ## Current learning path
 
-Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. The path then moves through scripts, assets, infrastructure, production, protocol design, application integration, and Fiber operations. Weeks 11–13 descend from incident replay into CKB settlement and exact force-close TLC reconciliation. Weeks 14–17 add durable recovery, adversarial reestablishment, hosted-mobile synthesis, and production evidence gates. Week 18 authenticates the exact historical commitment state before any TLC outcome is inferred.
+Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. The path then moves through scripts, assets, infrastructure, production, protocol design, application integration, and Fiber operations. Weeks 11–18 deepen settlement, recovery, resilience, hosted architecture, and historical commitment evidence. Week 19 applies the same exactness to the CKB node release supply chain and fleet rollout.
 
 The broader goal is not just to learn CKB terminology. It is to document the exploration clearly enough that I can use it to evaluate what I should build on CKB as the research progresses.
 
@@ -359,13 +360,29 @@ The exercise entry points are:
 
 Week 18 selects the commitment history actually published on CKB, makes its recovery evidence durable across actor loss and restart, and keeps node-global same-hash preimages from falsely fulfilling forwarded TLCs.
 
+## Running the Week 19 exercises
+
+```bash
+cd week19/ckb-release-integrity-rollout
+npm test
+```
+
+The exercise entry points are:
+
+- `73-signed-artifact-verification.ts`
+- `74-chain-compatibility-and-checkpoint.ts`
+- `75-staged-node-rollout.ts`
+- `76-release-evidence-manifest.ts`
+
+Week 19 turns the official CKB v0.210.0 release metadata into executable operator gates: authenticate the exact artifact, bind it to the intended chain, expand through fresh canary observations, and refuse rollout without a verified restore path.
+
 ## Documentation workflow
 
 The hosted docs are the main public record of this learning process.
 
 - Site URL: `https://ckb.danielasaboro.com/`
 - Source: `docs/`
-- Expected cadence: weekly updates through `September 10, 2026`
+- Expected cadence: weekly updates through `September 17, 2026`
 
 If you are contributing new material, keep the README, local exercises, and hosted docs aligned so the public learning path stays consistent.
 

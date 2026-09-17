@@ -130,6 +130,12 @@
             "pages": [
               "week-18/selecting-the-exact-force-close-snapshot"
             ]
+          },
+          {
+            "group": "Week 19",
+            "pages": [
+              "week-19/verifying-and-rolling-out-ckb-releases"
+            ]
           }
         ]
       }
