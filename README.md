@@ -2,7 +2,7 @@
 
 CKBuilder is my public documentation of learning and exploring CKB from the perspective of someone coming from Solana. The repo tracks the mental model shift, working notes, and hands-on exercises that help me understand how CKB works and what kinds of things are worth building on it.
 
-The published documentation lives at [ckb.danielasaboro.com](https://ckb.danielasaboro.com/). That documentation is scheduled to receive weekly updates from `May 13, 2026` through `September 17, 2026`.
+The published documentation lives at [ckb.danielasaboro.com](https://ckb.danielasaboro.com/). That documentation is scheduled to receive weekly updates from `May 13, 2026` through `September 24, 2026`.
 
 ## What is in this repo
 
@@ -26,10 +26,11 @@ The published documentation lives at [ckb.danielasaboro.com](https://ckb.daniela
 - `week17/hosted-lsp-production-readiness/` turns the hosted prototype's open gaps into crash-journal, semantic signing-policy, failure-containment, and release-evidence exercises.
 - `week18/exact-force-close-snapshot-recovery/` authenticates the exact published commitment snapshot, persists shutdown evidence, and prevents global preimages from resolving forwarded TLCs.
 - `week19/ckb-release-integrity-rollout/` verifies CKB release artifacts, binds compatibility/checkpoints to a chain, and gates staged rollout and rollback on fresh evidence.
+- `week20/fiber-multi-address-operations/` derives effective Fiber listener configuration, contains partial startup, preserves peer identity across transports, and audits public reachability.
 
 ## Current learning path
 
-Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. The path then moves through scripts, assets, infrastructure, production, protocol design, application integration, and Fiber operations. Weeks 11–18 deepen settlement, recovery, resilience, hosted architecture, and historical commitment evidence. Week 19 applies the same exactness to the CKB node release supply chain and fleet rollout.
+Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. The path then moves through scripts, assets, infrastructure, production, protocol design, application integration, and Fiber operations. Weeks 11–18 deepen settlement, recovery, resilience, hosted architecture, and historical commitment evidence. Weeks 19–20 apply the same exactness to CKB release rollout and Fiber’s real multi-address network surface.
 
 The broader goal is not just to learn CKB terminology. It is to document the exploration clearly enough that I can use it to evaluate what I should build on CKB as the research progresses.
 
@@ -376,13 +377,29 @@ The exercise entry points are:
 
 Week 19 turns the official CKB v0.210.0 release metadata into executable operator gates: authenticate the exact artifact, bind it to the intended chain, expand through fresh canary observations, and refuse rollout without a verified restore path.
 
+## Running the Week 20 exercises
+
+```bash
+cd week20/fiber-multi-address-operations
+npm test
+```
+
+The exercise entry points are:
+
+- `77-effective-listening-addresses.ts`
+- `78-atomic-listener-startup.ts`
+- `79-transport-independent-peer-identity.ts`
+- `80-multi-address-reachability-audit.ts`
+
+Week 20 follows Fiber’s merged multi-address listener support from configuration through socket startup, peer authentication, advertisement, and external reachability. A second configured address counts only when it binds and answers as the expected node.
+
 ## Documentation workflow
 
 The hosted docs are the main public record of this learning process.
 
 - Site URL: `https://ckb.danielasaboro.com/`
 - Source: `docs/`
-- Expected cadence: weekly updates through `September 17, 2026`
+- Expected cadence: weekly updates through `September 24, 2026`
 
 If you are contributing new material, keep the README, local exercises, and hosted docs aligned so the public learning path stays consistent.
 

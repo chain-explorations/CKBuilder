@@ -136,6 +136,12 @@
             "pages": [
               "week-19/verifying-and-rolling-out-ckb-releases"
             ]
+          },
+          {
+            "group": "Week 20",
+            "pages": [
+              "week-20/operating-fiber-on-multiple-network-addresses"
+            ]
           }
         ]
       }

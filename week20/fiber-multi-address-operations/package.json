@@ -1,0 +1,15 @@
+{
+  "name": "fiber-multi-address-operations",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Week 20 Fiber multi-address configuration, listener startup, identity, and reachability",
+  "type": "module",
+  "scripts": {
+    "exercise:77": "node --experimental-strip-types 77-effective-listening-addresses.ts",
+    "exercise:78": "node --experimental-strip-types 78-atomic-listener-startup.ts",
+    "exercise:79": "node --experimental-strip-types 79-transport-independent-peer-identity.ts",
+    "exercise:80": "node --experimental-strip-types 80-multi-address-reachability-audit.ts",
+    "all": "npm run exercise:77 && npm run exercise:78 && npm run exercise:79 && npm run exercise:80",
+    "test": "npm run all"
+  }
+}
