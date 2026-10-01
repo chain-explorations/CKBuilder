@@ -1,0 +1,15 @@
+{
+  "name": "fiber-payment-intent-boundaries",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Week 21 Fiber payment intent, correlation, metadata, and funding transaction boundaries",
+  "type": "module",
+  "scripts": {
+    "exercise:81": "node --experimental-strip-types 81-local-invoice-settlement.ts",
+    "exercise:82": "node --experimental-strip-types 82-trampoline-hash-algorithm.ts",
+    "exercise:83": "node --experimental-strip-types 83-routed-custom-records.ts",
+    "exercise:84": "node --experimental-strip-types 84-dual-funded-udt-transaction.ts",
+    "all": "npm run exercise:81 && npm run exercise:82 && npm run exercise:83 && npm run exercise:84",
+    "test": "npm run all"
+  }
+}

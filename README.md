@@ -2,7 +2,7 @@
 
 CKBuilder is my public documentation of learning and exploring CKB from the perspective of someone coming from Solana. The repo tracks the mental model shift, working notes, and hands-on exercises that help me understand how CKB works and what kinds of things are worth building on it.
 
-The published documentation lives at [ckb.danielasaboro.com](https://ckb.danielasaboro.com/). That documentation is scheduled to receive weekly updates from `May 13, 2026` through `September 24, 2026`.
+The published documentation lives at [ckb.danielasaboro.com](https://ckb.danielasaboro.com/). That documentation is scheduled to receive weekly updates from `May 13, 2026` through `October 1, 2026`.
 
 ## What is in this repo
 
@@ -27,10 +27,11 @@ The published documentation lives at [ckb.danielasaboro.com](https://ckb.daniela
 - `week18/exact-force-close-snapshot-recovery/` authenticates the exact published commitment snapshot, persists shutdown evidence, and prevents global preimages from resolving forwarded TLCs.
 - `week19/ckb-release-integrity-rollout/` verifies CKB release artifacts, binds compatibility/checkpoints to a chain, and gates staged rollout and rollback on fresh evidence.
 - `week20/fiber-multi-address-operations/` derives effective Fiber listener configuration, contains partial startup, preserves peer identity across transports, and audits public reachability.
+- `week21/payment-intent-boundaries/` preserves local payment ownership, hash-algorithm meaning, routed custom records, and complete dual-funded UDT transactions across Fiber boundaries.
 
 ## Current learning path
 
-Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. The path then moves through scripts, assets, infrastructure, production, protocol design, application integration, and Fiber operations. Weeks 11–18 deepen settlement, recovery, resilience, hosted architecture, and historical commitment evidence. Weeks 19–20 apply the same exactness to CKB release rollout and Fiber’s real multi-address network surface.
+Week 1 was about the mental model shift from Solana's account-based patterns to CKB's model of cells, state replacement, and script-based validation. The path then moves through scripts, assets, infrastructure, production, protocol design, application integration, and Fiber operations. Weeks 11–18 deepen settlement, recovery, resilience, hosted architecture, and historical commitment evidence. Weeks 19–21 apply the same exactness to CKB release rollout, Fiber’s network surface, and payment intent across internal boundaries.
 
 The broader goal is not just to learn CKB terminology. It is to document the exploration clearly enough that I can use it to evaluate what I should build on CKB as the research progresses.
 
@@ -393,13 +394,29 @@ The exercise entry points are:
 
 Week 20 follows Fiber’s merged multi-address listener support from configuration through socket startup, peer authentication, advertisement, and external reachability. A second configured address counts only when it binds and answers as the expected node.
 
+## Running the Week 21 exercises
+
+```bash
+cd week21/payment-intent-boundaries
+npm test
+```
+
+The exercise entry points are:
+
+- `81-local-invoice-settlement.ts`
+- `82-trampoline-hash-algorithm.ts`
+- `83-routed-custom-records.ts`
+- `84-dual-funded-udt-transaction.ts`
+
+Week 21 follows merged Fiber fixes through four boundaries: only local payments settle local invoices, trampoline forwarding preserves the hash algorithm, routed sends preserve custom records, and dual-funded UDT transactions retain every required output, witness, and dependency.
+
 ## Documentation workflow
 
 The hosted docs are the main public record of this learning process.
 
 - Site URL: `https://ckb.danielasaboro.com/`
 - Source: `docs/`
-- Expected cadence: weekly updates through `September 24, 2026`
+- Expected cadence: weekly updates through `October 1, 2026`
 
 If you are contributing new material, keep the README, local exercises, and hosted docs aligned so the public learning path stays consistent.
 

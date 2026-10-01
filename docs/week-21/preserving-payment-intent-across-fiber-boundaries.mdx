@@ -1,0 +1,73 @@
+---
+title: "Preserving Payment Intent Across Fiber Boundaries"
+description: "Week 21 traces payment ownership, hash semantics, custom metadata, and dual-funded UDT transaction completeness across Fiber boundaries."
+icon: "route"
+---
+
+# Preserving Payment Intent Across Fiber Boundaries
+
+Week 20 made network reachability explicit. Week 21 follows what crosses those connections and asks a stricter question: when Fiber moves a payment through invoice, trampoline, router, and funding-transaction boundaries, which parts of the original intent must remain intact?
+
+Four Fiber fixes merged between September 29 and October 1, 2026 expose one shared lesson. A payment is not identified by one convenient field. Ownership, session identity, full payment hash, hash algorithm, custom records, ordered outputs, witnesses, and cell dependencies each carry meaning. Silently dropping or over-generalizing one of them can mutate the wrong local state or construct an incomplete CKB transaction.
+
+## Local settlement requires local ownership
+
+Fiber [PR #1672](https://github.com/nervosnetwork/fiber/pull/1672) scopes invoice settlement and payment-status updates to local payments. A node may observe a forwarded TLC with the same payment hash as an invoice it knows about, but forwarding that TLC does not make the node the payment originator or invoice owner.
+
+Exercise 81 makes three predicates conjunctive: the payment must be local, the settlement must identify its exact payment session, and the evidence must bind the same full payment hash with a valid preimage. A forwarded same-hash TLC and an unrelated local session leave payment and invoice state unchanged.
+
+This extends Weeks 13 and 18. Exact on-chain evidence answers what happened to a TLC; correlation answers whose application state may change.
+
+## A trampoline must preserve the hash contract
+
+Fiber supports more than one payment-hash algorithm. The receiver of an upstream TLC therefore needs both the hash bytes and the algorithm that gives those bytes meaning.
+
+Fiber [PR #1673](https://github.com/nervosnetwork/fiber/pull/1673) rejects a trampoline forward when the inner payload's hash algorithm differs from the upstream received TLC. The failure is `InvalidOnionPayload`, and the downstream payment is not started. Matching CKB-hash inputs are accepted in the PR's A-B-C regression path.
+
+Exercise 82 also rejects a missing algorithm and a lookalike-but-different full hash. Those extra cases are teaching hardening. The essential verified invariant is the algorithm equality check at the trampoline boundary.
+
+## Optional metadata is still payment intent
+
+Fiber [PR #1675](https://github.com/nervosnetwork/fiber/pull/1675) fixes `send_payment_with_router` so `custom_records` reach the intermediate send command. Before the fix, a default-filled struct literal silently omitted the field. The omission also bypassed the normal size check.
+
+Exercise 83 copies custom records explicitly, distinguishes absent metadata from supplied metadata, and proves that oversized metadata is rejected rather than silently discarded. Its 64-byte ceiling is deliberately small and local; it is not presented as Fiber's protocol limit. The verified behavior is that routed sends now forward the field and exercise the implementation's existing validation.
+
+## CKB transactions must preserve every required component
+
+CKB transactions consume cells and create ordered outputs. Lock scripts validate input ownership through witnesses and referenced code or data arrives through cell dependencies. The [CKB transaction model](https://docs.nervos.org/docs/getting-started/how-ckb-works) is why “almost complete” transaction assembly is not a harmless intermediate result.
+
+Fiber [PR #1671](https://github.com/nervosnetwork/fiber/pull/1671) combines three dual-funded UDT fixes:
+
+- preserve initiator non-funding outputs before appending acceptor UDT change;
+- reserve the first acceptor UDT lock-group signature witness before fee balancing;
+- resolve the UDT input lock cell dependency even when no extra CKB inputs are collected.
+
+Exercise 84 audits all three dimensions. It rejects truncated or reordered initiator outputs, a missing acceptor witness, and a missing lock dependency in the no-extra-CKB-input case.
+
+## Evidence boundaries
+
+| Claim | Classification |
+| --- | --- |
+| Local-only invoice/payment mutation in settlement and reconciliation paths | Merged Fiber PR #1672 behavior |
+| Trampoline rejection when inner and upstream hash algorithms differ | Merged Fiber PR #1673 behavior |
+| `custom_records` propagation through `send_payment_with_router` and restored size validation | Merged Fiber PR #1675 behavior |
+| Complete dual-funded UDT outputs, reserved acceptor witness, and lock dependency resolution | Merged Fiber PR #1671 behavior |
+| Inclusion in Fiber v0.10.0-rc1 | Not claimed; these four fixes merged after that September 25 prerelease |
+| Reduced state machines, 64-byte record ceiling, object-identity output checks, and literal witness strings | Simplified local teaching models |
+| Mainnet correctness or wallet interoperability | Unknown; these deterministic exercises neither sign nor broadcast |
+
+The [Fiber architecture guide](https://www.nervos.org/knowledge-base/what_is_fiber) provides the system context. The official [Fiber repository](https://github.com/nervosnetwork/fiber) and linked merged pull requests remain the implementation authority. [CKB Quest](https://ckb-quest.vercel.app/) inspires the visible assertion checkpoints, while [Nervos Nation](https://nervosnation.com/) is optional ecosystem framing.
+
+## Run the exercises
+
+```bash
+cd week21/payment-intent-boundaries
+npm test
+```
+
+- `81-local-invoice-settlement.ts` prevents forwarded or unrelated payment evidence from settling a local invoice.
+- `82-trampoline-hash-algorithm.ts` binds the inner trampoline payload to the upstream TLC's complete hash contract.
+- `83-routed-custom-records.ts` preserves optional records and makes metadata loss or oversize visible.
+- `84-dual-funded-udt-transaction.ts` audits outputs, witnesses, and dependencies as one transaction-completeness boundary.
+
+Week 21's deeper mental model is that payment intent is composite. No single matching hash, successful route, or balanced capacity calculation substitutes for preserving every field that the next boundary relies upon.
